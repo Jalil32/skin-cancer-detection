@@ -13,7 +13,6 @@
 
 1. Download the Skin Cancer MNIST: HAM10000 dataset from: https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000?resource=download
 2. Unzip it and move into root folder of repo
-3. Run the jupyter notebook `preprocess_images.ipynb`
 
 ## Dataset Description
 
@@ -29,3 +28,15 @@ The HAM10000 dataset is a collection of dermascopic images of common pigmented s
 6. Quantize model 
 7. Convert model to akida
 8. Report new accuracy and loss on Akida
+
+## Training 
+
+1. Run the jupyter notebook `preprocess_images.ipynb`
+2. This will produce the saved model files that can be used for experimentation
+
+## Prototype
+
+NOTE: You do not need to run the training code before running the prototype. All the saved models from the traing stage are already saved in the root folder of this repo. 
+
+1. Run the jupyter notebook `akida_prototype.ipynb`
+2. Re-run the last cell as many times as desired to observe the classification of random images from the test set. 

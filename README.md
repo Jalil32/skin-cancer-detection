@@ -28,7 +28,7 @@ The HAM10000 dataset is a collection of dermascopic images of common pigmented s
 
 ## Run Model Training
 
-1. Run the jupyter notebook `preprocess_images.ipynb`
+1. Run the jupyter notebook `preprocess_and_model.ipynb`
 2. This will produce the saved model files that can be used for experimentation
 
 ## Run Prototype

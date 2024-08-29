@@ -1,4 +1,5 @@
 # Use an official NVIDIA base image with CUDA 11.6 and Ubuntu 22.04
+# Run with sudo docker run --gpus all -it --rm -v $(pwd):/tf/notebooks -p 8888:8888 tensorflow/tensorflow:2.12.0-gpu-jupyter
 FROM nvidia/cuda:11.6.1-base-ubuntu20.04
 # Set environment variables
 ENV LANG C.UTF-8

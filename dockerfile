@@ -14,8 +14,8 @@ RUN pip install --upgrade pip
 
 # Install cuDNN
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libcudnn8=8.2.1.*-1+cuda11.6 \
-    libcudnn8-dev=8.2.1.*-1+cuda11.6
+    libcudnn8 \
+    libcudnn8-dev
 
 # Install TensorFlow 2.12
 RUN pip install tensorflow==2.12.0

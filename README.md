@@ -15,25 +15,19 @@
 
 The HAM10000 dataset is a collection of dermascopic images of common pigmented skin lesions used for training of neural networks for automated diagnosis. It comprises of 10,015 dermatoscopic images sourced from various populations and captured through diverse modalities. It encompasses a comprehensive spectrum of diagnostic categories critical to the study of pigmented lesions. These categories include Actinic keratoses and intraepithelial carcinoma/Bowen's disease (akiec), basal cell carcinoma (bcc), benign keratosis-like lesions (comprising solar lentigines, seborrheic keratoses, and lichen-planus like keratoses, bkl), dermatofibroma (df), melanoma (mel), melanocytic nevi (nv), and vascular lesions (such as angiomas, angiokeratomas, pyogenic granulomas, and hemorrhage, vasc). This dataset is tailored to aid in the training and development of machine learning models in the field of dermatology.
 
-## Model Training Process
+## Model Training - working_CNN.ipynb
 
-1. Each image is sorted into it's respective class folder according the `HAM10000_metadata.csv` 
-2. Using the `ImageDataGenerator` the images are rescaled to fit Akida standards. 
-3. Fetch pre-trained akidanet model pre-trained weights on imagenet without top layers
-4. Add classification head to base model to perform transfer learning for the HAM10000 dataset. The classification head is composed of a dense layer with 512 units followed by Batch Normalization, ReLU and dropout layer. It is followed by another dense layer with 7 units and a final Softmax Activation.
-5. Train Keras model and report Accuracy and Loss 
-6. Quantize model 
-7. Convert model to akida
-8. Report new accuracy and loss on Akida
+1. Run command: `sudo docker run --gpus all -it --rm -v $(pwd):/tf/notebooks -p 8888:8888 tensorflow/tensorflow:2.12.0-gpu-jupyter`
+2. Modify necessary hyperparameters (model, optimizer, learning rate etc)
+3. Run notebook
+4. Output will generate 3 files: 
+    - `initial_model83.h5`: Custom keras model with 32-bit floating point weights
+    - `model_quanitzed.h5`: Quantized version of keras model 
+    - `model_akida.fbz`: Quantized model that has undergone Akida conversion
 
-## Run Model Training
+## One-Shot Learning - edge_training.ipynb
 
-1. Run the jupyter notebook `preprocess_and_model.ipynb`
-2. This will produce the saved model files that can be used for experimentation
-
-## Run Prototype
-
-NOTE: You do not need to run the training code before running the prototype. All the saved models from the traing stage are already saved in the root folder of this repo. 
-
-1. Run the jupyter notebook `akida_prototype.ipynb`
-2. Re-run the last cell as many times as desired to observe the classification of random images from the test set. 
+1. Run Akida conda environment 
+2. Modify necessary hyperparameters (num_neurons, num_weights, learning_competition)
+3. Run notebook
+4. Output will generate file: `model_edge_trained.fbz`

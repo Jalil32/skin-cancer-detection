@@ -1,3 +1,0 @@
-isic_id,attribution,copyright_license,age_approx,anatom_site_general,benign_malignant,concomitant_biopsy,dermoscopic_type,diagnosis,diagnosis_1,diagnosis_2,diagnosis_3,diagnosis_4,diagnosis_5,diagnosis_confirm_type,family_hx_mm,image_type,melanocytic,patient_id,personal_hx_mm,sex
-ISIC_0022116,Anonymous,CC-0,40,lower extremity,benign,True,contact non-polarized,verruca,Benign,Inflammatory or infectious diseases,Verruca,,,histopathology,False,dermoscopic,False,IP_0593764,True,male
-ISIC_0022716,Anonymous,CC-0,65,upper extremity,benign,True,contact polarized,verruca,Benign,Benign epidermal proliferations,Seborrheic keratosis,,,histopathology,False,dermoscopic,False,IP_5408677,True,male
